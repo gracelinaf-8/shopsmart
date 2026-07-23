@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}ShopMart - Shop Smart, Shop Happy{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Shop Smart. Live Better.</h1>
+    <p>Electronics, fashion, and home essentials — all in one place, at prices that make sense.</p>
+    <a href="{{ url_for('products') }}" class="btn-primary">Shop Now</a>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=800&q=80" alt="Shopping bags">
+  </div>
+</section>
+
+<section class="perks">
+  <div class="perk-card">🚚 <p>Free delivery over ₹999</p></div>
+  <div class="perk-card">↩️ <p>7-day easy returns</p></div>
+  <div class="perk-card">🔒 <p>Secure payments</p></div>
+  <div class="perk-card">🤖 <p>24/7 AI assistant</p></div>
+</section>
+
+<section class="featured">
+  <h2>Featured Products</h2>
+  <div class="product-grid">
+    {% for product in featured %}
+    <div class="product-card">
+      <a href="{{ url_for('product_detail', pid=product.id) }}">
+        <img src="{{ product.image }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <div class="price-row">
+          <span class="price">₹{{ "{:,}".format(product.price) }}</span>
+          <span class="old-price">₹{{ "{:,}".format(product.old_price) }}</span>
+        </div>
+        <div class="rating">⭐ {{ product.rating }}</div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="center-btn">
+    <a href="{{ url_for('products') }}" class="btn-secondary">View All Products</a>
+  </div>
+</section>
+{% endblock %}

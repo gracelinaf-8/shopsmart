@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Products - ShopMart{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Our Products</h1>
+</section>
+
+<section class="filters">
+  <a href="{{ url_for('products') }}" class="filter-btn {% if not active_category %}active{% endif %}">All</a>
+  {% for cat in categories %}
+  <a href="{{ url_for('products', category=cat) }}" class="filter-btn {% if active_category == cat %}active{% endif %}">{{ cat }}</a>
+  {% endfor %}
+</section>
+
+<section class="product-grid">
+  {% for product in products %}
+  <div class="product-card">
+    <a href="{{ url_for('product_detail', pid=product.id) }}">
+      <img src="{{ product.image }}" alt="{{ product.name }}">
+      <span class="category-tag">{{ product.category }}</span>
+      <h3>{{ product.name }}</h3>
+      <div class="price-row">
+        <span class="price">₹{{ "{:,}".format(product.price) }}</span>
+        <span class="old-price">₹{{ "{:,}".format(product.old_price) }}</span>
+      </div>
+      <div class="rating">⭐ {{ product.rating }}</div>
+    </a>
+    <form action="{{ url_for('add_to_cart', pid=product.id) }}" method="POST">
+      <input type="hidden" name="qty" value="1">
+      <button type="submit" class="btn-primary small">Add to Cart</button>
+    </form>
+  </div>
+  {% endfor %}
+</section>
+{% endblock %}

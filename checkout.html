@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Checkout - ShopMart{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <h1>Checkout</h1>
+</section>
+
+<section class="checkout-section">
+  <form action="{{ url_for('checkout') }}" method="POST" class="checkout-form">
+    <h2>Shipping Details</h2>
+    <label>Full Name</label>
+    <input type="text" name="name" required>
+
+    <label>Address</label>
+    <textarea name="address" required></textarea>
+
+    <div class="form-row">
+      <div>
+        <label>City</label>
+        <input type="text" name="city" required>
+      </div>
+      <div>
+        <label>Pincode</label>
+        <input type="text" name="pincode" pattern="[0-9]{6}" title="6-digit pincode" required>
+      </div>
+    </div>
+
+    <label>Phone Number</label>
+    <input type="tel" name="phone" pattern="[0-9]{10}" title="10-digit phone number" required>
+
+    <h2>Payment Method</h2>
+    <div class="payment-options">
+      <label class="payment-option">
+        <input type="radio" name="payment_method" value="UPI" checked> UPI
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="payment_method" value="Card"> Credit / Debit Card
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="payment_method" value="COD"> Cash on Delivery
+      </label>
+    </div>
+
+    <button type="submit" class="btn-primary full-width">Confirm Order &amp; Pay ₹{{ "{:,}".format(total) }}</button>
+  </form>
+
+  <div class="order-summary">
+    <h2>Order Summary</h2>
+    {% for item in items %}
+    <div class="summary-item">
+      <span>{{ item.name }} x{{ item.qty }}</span>
+      <span>₹{{ "{:,}".format(item.subtotal) }}</span>
+    </div>
+    {% endfor %}
+    <hr>
+    <div class="summary-item total">
+      <span>Total</span>
+      <span>₹{{ "{:,}".format(total) }}</span>
+    </div>
+  </div>
+</section>
+{% endblock %}

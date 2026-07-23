@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed - ShopMart{% endblock %}
+
+{% block content %}
+<section class="confirmation-section">
+  <div class="confirmation-card">
+    <div class="check-icon">✅</div>
+    <h1>Order Confirmed!</h1>
+    <p>Thank you, {{ order.name }}. Your order has been placed successfully.</p>
+
+    <div class="order-meta">
+      <p><strong>Order ID:</strong> {{ order.order_id }}</p>
+      <p><strong>Date:</strong> {{ order.date }}</p>
+      <p><strong>Payment Method:</strong> {{ order.payment_method }}</p>
+      <p><strong>Delivery Address:</strong> {{ order.address }}, {{ order.city }} - {{ order.pincode }}</p>
+      <p><strong>Phone:</strong> {{ order.phone }}</p>
+    </div>
+
+    <h2>Items Ordered</h2>
+    <table class="cart-table">
+      <tbody>
+        {% for item in order.products %}
+        <tr>
+          <td class="cart-product">
+            <img src="{{ item.image }}" alt="{{ item.name }}">
+            <span>{{ item.name }} x{{ item.qty }}</span>
+          </td>
+          <td>₹{{ "{:,}".format(item.subtotal) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <h2 class="order-total">Total Paid: ₹{{ "{:,}".format(order.total) }}</h2>
+
+    <a href="{{ url_for('home') }}" class="btn-primary">Continue Shopping</a>
+  </div>
+</section>
+{% endblock %}

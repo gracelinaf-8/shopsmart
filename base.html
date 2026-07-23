@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}ShopMart{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-container">
+    <a href="{{ url_for('home') }}" class="logo">Shop<span>Mart</span></a>
+    <nav class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('products') }}">Products</a>
+      <a href="{{ url_for('cart_view') }}">Cart 🛒</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <p>&copy; 2026 ShopMart. All prices in Indian Rupees (₹). Built for demo purposes.</p>
+</footer>
+
+<!-- AI Chat Widget -->
+<div id="chat-widget">
+  <button id="chat-toggle-btn" aria-label="Open chat assistant">💬</button>
+  <div id="chat-window" class="hidden">
+    <div class="chat-header">
+      <span>ShopMart AI Assistant</span>
+      <button id="chat-close-btn">&times;</button>
+    </div>
+    <div id="chat-messages">
+      <div class="chat-msg bot">Hi! I'm your ShopMart AI assistant. Ask me about products, prices, delivery, or payments 🙂</div>
+    </div>
+    <form id="chat-form">
+      <input type="text" id="chat-input" placeholder="Type your message..." autocomplete="off" required>
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - ShopMart{% endblock %}
+
+{% block content %}
+<section class="product-detail">
+  <div class="pd-image">
+    <img src="{{ product.image }}" alt="{{ product.name }}">
+  </div>
+  <div class="pd-info">
+    <span class="category-tag">{{ product.category }}</span>
+    <h1>{{ product.name }}</h1>
+    <div class="rating">⭐ {{ product.rating }} / 5</div>
+    <div class="price-row large">
+      <span class="price">₹{{ "{:,}".format(product.price) }}</span>
+      <span class="old-price">₹{{ "{:,}".format(product.old_price) }}</span>
+      <span class="discount">{{ (((product.old_price - product.price) / product.old_price) * 100) | round | int }}% OFF</span>
+    </div>
+    <p class="pd-description">{{ product.description }}</p>
+    <form action="{{ url_for('add_to_cart', pid=product.id) }}" method="POST" class="pd-form">
+      <label for="qty">Quantity:</label>
+      <input type="number" name="qty" id="qty" value="1" min="1" max="10">
+      <button type="submit" class="btn-primary">Add to Cart</button>
+    </form>
+    <p class="pd-note">✅ Free delivery over ₹999 &nbsp;|&nbsp; ↩️ 7-day return policy</p>
+  </div>
+</section>
+
+{% if related %}
+<section class="featured">
+  <h2>You may also like</h2>
+  <div class="product-grid">
+    {% for p in related %}
+    <div class="product-card">
+      <a href="{{ url_for('product_detail', pid=p.id) }}">
+        <img src="{{ p.image }}" alt="{{ p.name }}">
+        <h3>{{ p.name }}</h3>
+        <div class="price-row">
+          <span class="price">₹{{ "{:,}".format(p.price) }}</span>
+        </div>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}
